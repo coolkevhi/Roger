@@ -2,7 +2,6 @@ import os
 
 import bcrypt
 
-from src.chatbot.Roger import Roger
 from src.data.Users import Users
 from src.ui.LoggedInScreen import LoggedInScreen
 from src.ui.menus.RogerMenu import RogerMenu
@@ -89,7 +88,7 @@ class LoginMenu:
             print()
             print("press enter to talk to Roger")
             LoginMenu.choice = input()
-            RogerMenu.rogerMenu(LoginMenu.users[LoginMenu.username]) #this account's Roger
+            RogerMenu.rogerMenu(LoginMenu.username) #this account's Roger
         else:
             LoginMenu.reRunLoginMenu()
 
@@ -103,7 +102,7 @@ class LoginMenu:
     #checks if password user inputted is valid
     def checkPassword(password):
         #debugging
-        if (LoginMenu.username == "a" or "b") & (password == LoginMenu.username):
+        if (LoginMenu.username == "a") & (password == LoginMenu.username):
             return True
 
         # Retrieve stored hash and check user input against it
