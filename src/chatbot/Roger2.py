@@ -119,6 +119,7 @@ class Roger2:
                     break
             if not known:
                 self.teachWord(x)
+                self.updateJson()
 
     #To teach roger new words
     def teachWord(self, word):
@@ -126,7 +127,7 @@ class Roger2:
         type = ""
         cono = ""
         defin = ""
-        print(f"Sorry I don't know the word {word} could you help?")
+        print(f"Sorry I don't know the word {word}, could you help?")
         print(f"Whats type of word is it? (subject, subject_complement, verb, indirect_object, direct_object, object_complement, filler)")
         userInput = input(">>")
         userInput = userInput.casefold()  # Makes it all lowercase
@@ -170,6 +171,7 @@ class Roger2:
                 print(f"Going back to chat mode")
             else:
                 #os.system("cls")
+                defin = userInput
                 print(f"thanks!")
                 print(f"Going back to chat mode")
                 self.createWord(word,type,cono,defin)
@@ -221,7 +223,7 @@ class Roger2:
         return f"The type of {entry['word']} is {entry['type'].replace('_', ' ')}."
 
 
-
+    #Decodes sentence structure
     def parseSentence(self, words):
         parts = {
             "subject": [],
@@ -330,7 +332,7 @@ class Roger2:
 
     #To teach roger what a word means when he only knows the word
     def learnDefinition(self, entry):
-        print(f"Roger: I don't know what {entry['word']} means yet. Can you tell me? (or just press enter)")
+        print(f"I don't know what {entry['word']} means yet. Can you tell me? (or just press enter)")
         userInput = input(">>")
         userInput = userInput.casefold()  # Makes it all lowercase
         userInput = self.removeSymbols(userInput)  # Removes specified symbols
