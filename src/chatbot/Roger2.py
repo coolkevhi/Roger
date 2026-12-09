@@ -99,7 +99,15 @@ class Roger2:
 
     #To check if there is a unknown word in userInput
     def checkUnknown(self, txt):
+        skipWords = {
+            "what", "the", "a", "an", "of", "is", "are", "am", "does", "do", "did",
+            "word", "you", "your", "i", "me", "my", "tell", "please", "can", "give",
+            "definition", "define", "meaning", "mean", "means",
+            "connotation", "conotation", "type", "how"
+        }
         for x in txt:
+            if x in skipWords :
+                continue
             known = False
             for word in self.allWords:
                 if (x == word["word"]):
@@ -161,6 +169,51 @@ class Roger2:
                 print(f"thanks!")
                 print(f"Going back to chat mode")
                 self.createWord(word,type,cono,defin)
+
+    def answerAboutWord(self, words):
+        questTypes = {
+            "definition": "definition",
+            "define": "definition",
+            "meaning": "definition",
+            "mean": "definition",
+            "means": "definition",
+            "connotation": "conotation",
+            "conotation": "conotation",
+            "type": "type",
+        }
+        stopWords = {
+            "what", "the", "a", "an", "of", "is", "are", "am", "does", "do", "did",
+            "word", "you", "your", "i", "me", "my", "tell", "please", "can", "give"
+        }
+
+        types = None
+        for x in words:
+            if x in questTypes:
+                types = questTypes[x]
+                break
+        if types is None:
+            return None
+
+        entry = None
+        for x in words:
+            if x in stopWords or x in questTypes:
+                continue
+            for word in self.allWords:
+                if word["word"] == x:
+                    entry = word
+                    break
+            if entry is not None:
+                break
+        if entry is None:
+            return None
+
+        if types == "definition":
+            if entry["definition"] is None:
+                return self.learnDefinition(entry)
+            return f"{entry['word']} means {entry['definition'].lower()}"
+        if types == "conotation":
+            return f"The connotation of {entry['word']} is {entry['conotation']}."
+        return f"The type of {entry['word']} is {entry['type'].replace('_', ' ')}."
 
 
 
@@ -233,6 +286,9 @@ class Roger2:
         return self.answerStatement(words, parts)
 
     def answerQuestion(self, words, parts):
+        answer = self.answerAboutWord(words)
+        if answer is not None:
+            return answer
         if "why" in words:
             return "I'm a little slow, I don't know why."
         if "how" in words and "you" in words:
@@ -252,6 +308,8 @@ class Roger2:
                 if word["word"] == topic:
                     entry = word
                     break
+            if entry is None:
+                return "I don't know that word yet."
             if entry["definition"] is None:
                 return self.learnDefinition(entry)
             return f"{topic} means {entry['definition'].lower()}"
