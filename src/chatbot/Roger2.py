@@ -25,14 +25,17 @@ class Roger2:
             with open(f"{baseDir}/src/data/{account}Words.json", mode="w", encoding="utf-8") as file:
                 json.dump(self.baseWords, file)
 
+    #loads all the words from the account json
     def getWords(self):
         with open(f"{baseDir}/src/data/{self.account}Words.json", mode="r", encoding="utf-8") as RogerWords:
             self.allWords = json.load(RogerWords)
 
+    #updates the account json with the new words learned
     def updateJson(self):
         with open(f"{baseDir}/src/data/{self.account}Words.json", mode="w", encoding="utf-8") as RogerWords:
             json.dump(self.allWords, RogerWords)
 
+    #creates a new word
     def createWord(self, word, type, conotation, definition):
         newWord = {
             "word": word,
@@ -53,9 +56,9 @@ class Roger2:
         # Direct Object, the person or thing that received the verb's action or state of being, end of the sentence
         # Indirect Object, the person or thing affected by the verb's action or state of being, between the verb and the direct object
         # Object Compliment, words that describe the direct object, before the direct object (after the indirect object, if there is one)
+        #filler world type
 
-        # I dont know if I should make a filler world type
-
+    #the main method where you talk to roger
     def talkToRoger(self):
         talking = True
         self.getWords()
@@ -84,6 +87,7 @@ class Roger2:
                 parts = self.parseSentence(userInput)
                 print(self.respond(userInput, parts, isQuestion))
 
+    #removes symbols and replaces with empty spaces
     def removeSymbols(self, txt):
         txt = txt.replace(",", " ")  # Removes ,
         txt = txt.replace(":", " ")  # Removes :
@@ -170,6 +174,7 @@ class Roger2:
                 print(f"Going back to chat mode")
                 self.createWord(word,type,cono,defin)
 
+    #Returns info about a word asked
     def answerAboutWord(self, words):
         questTypes = {
             "definition": "definition",
@@ -255,6 +260,7 @@ class Roger2:
             score = -score  # "not happy" is negative
         return score
 
+    #Returns the topic of the words
     def getTopic(self, parts):
         skip = ["what", "i", "you", "me", "my", "your"]
         for part in ["direct_object", "subject_complement", "object_complement", "indirect_object", "subject"]:
@@ -285,6 +291,7 @@ class Roger2:
 
         return self.answerStatement(words, parts)
 
+    #Answers certain questions based on words in user input
     def answerQuestion(self, words, parts):
         answer = self.answerAboutWord(words)
         if answer is not None:
@@ -334,6 +341,7 @@ class Roger2:
         self.updateJson()
         return f"Thanks! Now I know what {entry['word']} means."
 
+    #answers certain  statements
     def answerStatement(self, words, parts):
         mood = self.getMood(words)
         verbs = parts["verb"]

@@ -101,9 +101,7 @@ class LoginMenu:
 
     #checks if password user inputted is valid
     def checkPassword(password):
-        #debugging
-        if (LoginMenu.username == "a") & (password == LoginMenu.username):
-            return True
+
 
         # Retrieve stored hash and check user input against it
         pwd_bytes = password.encode("utf-8")
