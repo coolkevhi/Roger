@@ -105,7 +105,7 @@ class Roger2:
     def checkUnknown(self, txt):
         skipWords = {
             "what", "the", "a", "an", "of", "is", "are", "am", "does", "do", "did",
-            "word", "you", "your", "i", "me", "my", "tell", "please", "can", "give",
+            "word", "you", "i", "me", "my", "tell", "please", "can", "give",
             "definition", "define", "meaning", "mean", "means",
             "connotation", "conotation", "type", "how"
         }
