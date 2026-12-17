@@ -69,11 +69,11 @@ class Roger2:
         while talking:
             userInput = input(">")
             userInput = userInput.casefold()  # Makes it all lowercase
-            isQuestion = "?" in userInput  # check this before the ? gets removed
-            userInput = self.removeSymbols(userInput)  # Removes specified symbols
+            #isQuestion = "?" in userInput  # check this before the ? gets removed
+            #userInput = self.removeSymbols(userInput)  # Removes specified symbols
             userInput = userInput.strip()  # Gets rid of extra whitespace
 
-            userInput = userInput.split()
+            #userInput = userInput.split()
 
 
             if (len(userInput)==0):
