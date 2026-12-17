@@ -43,7 +43,7 @@ class Roger2:
             "conotation": conotation,  # Positive, negative, or neutral
             "definition": definition  # can be none
         }
-
+        #mdmkadmkmkmkmkmkmkmkmkmkmkmkmkmkmkmkm
         self.allWords.append(newWord)
 
         #with open("RogerWords.json", mode="w", encoding="utf-8") as RogerWords:
