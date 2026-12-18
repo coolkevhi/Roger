@@ -1,0 +1,30 @@
+import re
+
+
+class Roger:
+
+    def __init__(self):
+        self.verbs = ["ate", "run", "eat", "think", "love", "hate"]
+
+    def mainMenu(self):
+        print("Talk to Roger using only simple sentences")
+        print("Please keep the sentences limited to one subject and verb")
+                
+        while True:
+            userInput = input(">>")
+            posVerb = self.findVerb(userInput)
+            print(posVerb)
+        
+
+    def findVerb(self, txt):
+        for verb in self.verbs: #Loops for each verb in verb
+            isVerb = re.search(fr"{verb}(s\b|ing\b|ed\b)?", txt, re.I | re.M) #Checks if the word ends in -s,-ing,or -ed
+            if(isVerb != None):
+                break #Breaks the loop if a verb is found
+
+        return isVerb #Returns the Object made from search
+
+roger = Roger()
+
+roger.mainMenu()
+        
